@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHawk — Real Black Friday Deals, Checked 28 Nov 2026</title>
+<meta name="description" content="DealHawk finds real Black Friday and Cyber Monday deals, each checked at its store on 28 November 2026, with its sale price, usual price, discount and an honest new-low / strong / routine / inflated signal.">
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30 L20 10 L26 20 L32 12 L44 30 L32 26 L24 34 L16 26 Z" fill="#f5b301"/><circle cx="20" cy="22" r="2.4" fill="#101828"/><path d="M10 38 L38 38 L34 44 L14 44 Z" fill="#f5b301"/></svg>
+      <div>
+        <h1 class="brand-name">DealHawk</h1>
+        <p class="tagline">Real Black Friday deals, hunted down and checked by hand.</p>
+      </div>
+    </div>
+    <p class="checked-stamp">All prices checked <strong>28 Nov 2026</strong> at the store or a deals source naming the store.</p>
+  </div>
+  <div class="stats" id="statsBar" aria-label="Deal statistics">
+    <div class="stat"><span class="stat-value" id="statDeals">–</span><span class="stat-label">verified deals</span></div>
+    <div class="stat"><span class="stat-value" id="statStores">–</span><span class="stat-label">stores</span></div>
+    <div class="stat"><span class="stat-value" id="statCategories">–</span><span class="stat-label">categories</span></div>
+    <div class="stat"><span class="stat-value" id="statAvgDiscount">–</span><span class="stat-label">average discount</span></div>
+    <div class="stat stat-highlight"><span class="stat-value" id="statNewLows">–</span><span class="stat-label">new all-time lows</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Find deals">
+    <label class="search-box">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Search products and stores — try “MacBook”, “Nike”, “Dyson”…" autocomplete="off">
+    </label>
+    <div class="chip-row" id="categoryChips" role="group" aria-label="Filter by category"></div>
+    <div class="select-row">
+      <label>Store
+        <select id="storeSelect"></select>
+      </label>
+      <label>Minimum discount
+        <select id="minDiscountSelect">
+          <option value="0">All discounts</option>
+          <option value="20">20% or more</option>
+          <option value="30">30% or more</option>
+          <option value="40">40% or more</option>
+          <option value="50">50% or more</option>
+        </select>
+      </label>
+      <label>Deal signal
+        <select id="signalSelect">
+          <option value="all">All signals</option>
+          <option value="new_low">New low only</option>
+          <option value="strong">Strong only</option>
+          <option value="routine">Routine only</option>
+          <option value="inflated">Inflated only</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sortSelect">
+          <option value="discount">Biggest discount</option>
+          <option value="saving">Biggest saving ($)</option>
+          <option value="price-low">Lowest price</option>
+          <option value="price-high">Highest price</option>
+        </select>
+      </label>
+    </div>
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+  </section>
+
+  <section class="top-picks" aria-label="Top picks">
+    <h2>Top picks — the deepest discounts</h2>
+    <div class="pick-strip" id="topPicks"></div>
+  </section>
+
+  <section aria-label="All deals">
+    <h2 class="grid-heading">All verified deals</h2>
+    <div class="deal-grid" id="dealGrid"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <p><strong>No deals match those filters.</strong></p>
+      <p>Try a lower minimum discount, a different store, or clear the search.</p>
+      <button type="button" id="clearFilters">Clear all filters</button>
+    </div>
+  </section>
+
+  <section class="method" aria-label="How we verify deals">
+    <h2>How we verify every deal</h2>
+    <ol>
+      <li><strong>Read at the store.</strong> Each price was read on 28 November 2026 at the named store, or in a deals source that names the store. The card shows when it was checked and where it was read.</li>
+      <li><strong>Checked against the usual price.</strong> The discount is worked out from the sale price and the usual price on the card — the numbers always add up.</li>
+      <li><strong>Given an honest signal.</strong> <span class="signal signal-new_low">NEW LOW</span> beats every price we could find before; <span class="signal signal-strong">STRONG</span> is a genuinely good price; <span class="signal signal-routine">ROUTINE</span> is a sale the store runs often; <span class="signal signal-inflated">INFLATED</span> means the “usual” price looks pushed up, so the discount flatters the deal. The evidence is on the card — tap any card to see it.</li>
+      <li><strong>Prices change.</strong> A deal can sell out or move while you read this. Always confirm the price at the store before you buy — the “View at store” link goes straight to the product.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>DealHawk — an independent deal finder. Prices were checked 28 Nov 2026 and can change; confirm at the store before buying. Store names belong to their owners; links go to the stores themselves.</p>
+</footer>
+</body>
+</html>
